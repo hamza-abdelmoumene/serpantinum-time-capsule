@@ -6,6 +6,7 @@
   "description": "@description",
   "authors": ["Hamza-Abdelmoumene"],
   "license": "MIT",
+  "homepage": "https://github.com/hamza-abdelmoumene/serpantinum-time-capsule",
   "tags": ["letter", "journal", "notes", "future", "memories", "fun"],
   "serpantinum": ">=2.8.3",
   "api": 1,
