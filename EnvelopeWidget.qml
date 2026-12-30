@@ -135,6 +135,8 @@ Widget {
         anchors.bottom: parent.bottom
         anchors.margins: root.width * 0.08
         icon: "󰏪"
+        // One level above the front of the envelope, or above the flap when it is turned over
+        accentColor: root.due ? root.plugin.theme.surface0 : root.plugin.theme.surface1
         onClicked: root.plugin.popups.open("write")
 
         HoverHandler { id: hover }

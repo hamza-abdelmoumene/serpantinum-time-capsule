@@ -13,6 +13,13 @@ Popup {
         anchors.fill: parent
         baseColor: root.plugin.theme.base
 
+        PluginText {
+            anchors.centerIn: parent
+            visible: root.shown && root.letter === null
+            color: root.plugin.theme.subtext0
+            text: root.plugin.t("read_empty", "No letter to read")
+        }
+
         ColumnLayout {
             anchors.fill: parent
             anchors.margins: root.plugin.s(20)
@@ -124,8 +131,9 @@ Popup {
                 BurnButton {
                     plugin: root.plugin
                     onBurned: {
-                        root.main.burn(root.main.reading);
+                        let main = root.main;
                         root.close();
+                        main.burn(main.reading);
                     }
                 }
 

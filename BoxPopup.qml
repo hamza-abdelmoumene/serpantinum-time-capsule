@@ -75,10 +75,8 @@ Popup {
                         PluginButton {
                             visible: entry.open
                             text: root.plugin.t("box_open", "Open")
-                            onClicked: {
-                                root.main.open(entry.modelData.id);
-                                root.close();
-                            }
+                            // The letter takes the place of this popup.
+                            onClicked: root.main.open(entry.modelData.id)
                         }
 
                         BurnButton {

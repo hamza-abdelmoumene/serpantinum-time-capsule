@@ -14,7 +14,9 @@ Popup {
     }
     readonly property string song: plugin && plugin.media && plugin.media.title ? plugin.media.title : ""
     readonly property string artist: song !== "" ? plugin.media.artist : ""
-    readonly property string weather: plugin && plugin.weather && plugin.weather.ready ? plugin.weather.temperature + ", " + plugin.weather.condition : ""
+    // Without a connection the shell has only placeholders, and still says that the weather is ready.
+    readonly property bool outside: plugin !== null && plugin.weather !== null && plugin.weather.ready && !(plugin.weather.data && plugin.weather.data.offline)
+    readonly property string weather: outside ? plugin.weather.temperature + ", " + plugin.weather.condition : ""
     property string problem: ""
 
     onShownChanged: {
@@ -74,18 +76,12 @@ Popup {
             anchors.margins: root.plugin.s(18)
             spacing: root.plugin.s(12)
 
-            RowLayout {
-                PluginText {
-                    Layout.fillWidth: true
-                    text: root.plugin.t("write_title", "Dear future me")
-                    font.pixelSize: root.plugin.s(20)
-                    font.bold: true
-                }
-
-                PluginIconButton {
-                    icon: "󰅖"
-                    onClicked: root.close()
-                }
+            PluginText {
+                Layout.fillWidth: true
+                elide: Text.ElideRight
+                text: root.plugin.t("write_title", "Dear future me")
+                font.pixelSize: root.plugin.s(20)
+                font.bold: true
             }
 
             PluginInput {
@@ -97,7 +93,7 @@ Popup {
                 horizontalPadding: root.plugin.s(12)
                 verticalPadding: root.plugin.s(12)
                 fontPixelSize: root.plugin.s(14)
-                placeholderText: root.plugin.t("write_hint", "What do you want to remember? What do you hope has changed?")
+                placeholderText: root.plugin.t("write_hint", "What do you want to remember?")
             }
 
             PluginCard {
