@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "hamza-abdelmoumene.time-capsule",
+  "name": "@name",
+  "version": "1.0.0",
+  "description": "@description",
+  "authors": ["Hamza-Abdelmoumene"],
+  "license": "MIT",
+  "tags": ["letter", "journal", "notes", "future", "memories", "fun"],
+  "serpantinum": ">=2.8.3",
+  "api": 1,
+  "icon": "󰇮",
+  "i18n": "i18n",
+  "permissions": ["media", "wallpaper", "weather"],
+  "main": "Main.qml",
+  "contributes": {
+    "widgets": [
+      { "id": "envelope", "name": "@widget_envelope", "icon": "󰇮", "category": "info", "file": "EnvelopeWidget.qml", "defaultWidth": 300, "defaultHeight": 200 }
+    ],
+    "barModules": [
+      { "id": "mailbox", "name": "@bar_mailbox", "icon": "󰇮", "face": "BarMailbox.qml" }
+    ],
+    "popups": [
+      { "id": "write", "file": "WritePopup.qml", "width": 520, "height": 560, "anchor": "center" },
+      { "id": "read", "file": "ReadPopup.qml", "width": 520, "height": 600, "anchor": "center" },
+      { "id": "box", "file": "BoxPopup.qml", "width": 420, "height": 440 }
+    ],
+    "settings": [
+      { "key": "notify", "type": "switch", "label": "@set_notify", "default": true },
+      { "key": "hour", "type": "number", "label": "@set_hour", "description": "@set_hour_desc", "min": 0, "max": 23, "default": 9 }
+    ]
+  }
+}
